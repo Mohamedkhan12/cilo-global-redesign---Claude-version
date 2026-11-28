@@ -20,6 +20,15 @@ const services = [
   { slug:'amc', icon:ArrowRight, number:'06', title:'AMC', short:'Ongoing maintenance and support to keep your technology dependable.', intro:'Our Annual Maintenance Contract gives your organisation a clear way to plan routine care and get help when technology needs attention.', items:[['Routine maintenance','Keep systems updated and check essential equipment.'],['Helpdesk support','Get assistance with day-to-day technical issues.'],['Preventive checks','Spot common problems before they become bigger disruptions.'],['Service reviews','Review support needs and plan the next steps together.']] }
 ];
 
+const industries = [
+  { title:'Retail & e-commerce', icon:ShoppingBag, summary:'Bring customer-facing digital experiences, secure business systems, and reliable support together.', services:['digital','security','networks'] },
+  { title:'Travel & hospitality', icon:MonitorSmartphone, summary:'Support guest experiences and daily operations with connected digital tools and dependable networks.', services:['digital','networks','workplace'] },
+  { title:'Education', icon:Layers3, summary:'Help teams and learners collaborate with reliable workplace tools, managed devices, and secure access.', services:['workplace','security','networks'] },
+  { title:'Professional services', icon:Code2, summary:'Keep people productive and information protected with connected business systems and practical IT support.', services:['business','workplace','security'] },
+  { title:'Distribution & logistics', icon:ArrowRight, summary:'Connect teams, sites, and devices with dependable networks and ongoing technology care.', services:['networks','business','amc'] },
+  { title:'Growing businesses', icon:Sparkles, summary:'Build a technology foundation that can adapt as your operations and team evolve.', services:['business','digital','amc'] }
+];
+
 const projects = [
   {name:'Aziz Travels',type:'Travel · Website design & development',desc:'A welcoming digital home for discovering Sri Lanka.',tone:'project-sand',tag:'TRAVEL'},
   {name:'Veil & Vogue',type:'Retail · E-commerce experience',desc:'A refined shopping experience for a modern modest-fashion brand.',tone:'project-lilac',tag:'E-COMMERCE'},
@@ -43,6 +52,7 @@ function Header(){
     <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
     <nav className={open?'main-nav open':'main-nav'} aria-label="Main navigation">
       {services.map(service=><NavLink key={service.slug} to={'/services/'+service.slug} onClick={close}>{service.title}</NavLink>)}
+      <NavLink to="/industries" onClick={close}>Industries</NavLink>
       <Link className="header-contact" to="/contact" onClick={close}>Contact</Link>
     </nav>
   </header>;
@@ -145,6 +155,12 @@ function Services(){
   return <main><PageHero eyebrow="OUR CAPABILITIES" title={<>The right support<br/><em>for every next step.</em></>} description="Explore connected business and technology services, planned around your goals and supported by our team."/><section className="page-content content-width"><div className="capability-grid">{services.map(service=><ServiceCard key={service.slug} service={service}/>)}</div></section></main>;
 }
 
+function Industries(){
+  return <main><PageHero eyebrow="INDUSTRIES" title={<>Technology shaped<br/><em>around your industry.</em></>} description="Every organisation works differently. We connect the digital tools, business systems, and support that fit the way your industry operates."/>
+    <section className="industry-content content-width"><div className="industry-grid">{industries.map((industry,index)=>{const Icon=industry.icon;return <article className="industry-card" key={industry.title}><div className="industry-card-top"><span className="industry-number">0{index+1}</span><span className="capability-icon"><Icon size={22}/></span></div><h2>{industry.title}</h2><p>{industry.summary}</p><div className="industry-service-links">{industry.services.map(slug=>{const service=services.find(item=>item.slug===slug);return service?<Link key={slug} to={'/services/'+slug}>{service.title}<ArrowUpRight size={13}/></Link>:null})}</div></article>})}</div></section>
+  </main>;
+}
+
 function ServicePage(){
   const loc=useLocation();const service=services.find(item=>item.slug===loc.pathname.split('/').pop())||services[0];const Icon=service.icon;
   return <main><PageHero eyebrow={'SERVICE / '+service.number} title={<>{service.title}<br/><em>that works for you.</em></>} description={service.intro}><Link className="button button-dark" to="/contact#contact-form">Talk to our team <ArrowUpRight size={17}/></Link></PageHero>
@@ -184,12 +200,11 @@ function Contact(){
       const response=await fetch('https://formsubmit.co/ajax/ciloglobe@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...fields,services:selectedServices.length?selectedServices.join(', '):'Not selected',marketingConsent:formData.has('marketingConsent')?'Opted in':'Opted out',_subject:'New Cilo Global enquiry'})});
       const result=await response.json();if(!response.ok||result.success===false)throw new Error('Submission failed');
       setStatus('sent');setMessage('Thanks for reaching out. Your message was submitted, and we will be in touch.');form.reset();
-    }catch{setStatus('error');setMessage('We could not send your message just now. Please try again or email us directly.');}
+    }catch{setStatus('error');setMessage('We could not send your message just now. Please try again in a little while.');}
   }
-  return <main><PageHero eyebrow="LET'S START A CONVERSATION" title={<>Let's talk about<br/><em>what's next.</em></>} description="Tell us a little about your goals and we will get back to you.">
-    <div className="contact-email-inline"><span>Prefer email?</span><a href="mailto:ciloglobe@gmail.com">contact@cilo-globe@gmail.com <ArrowUpRight size={15}/></a></div>
-  </PageHero>
-    <section className="contact-layout content-width"><div className="contact-sidebar"><span className="section-kicker">START A CONVERSATION</span><h2>Tell us what<br/><em>you have in mind.</em></h2><p>A few details are all we need to start pointing you in the right direction.</p><div className="contact-email-card"><span>EMAIL US DIRECTLY</span><a href="mailto:ciloglobe@gmail.com">contact@cilo-globe@gmail.com <ArrowUpRight size={16}/></a></div></div>
+  return <main className="contact-page-only">
+    <PageHero eyebrow="LET'S START A CONVERSATION" title={<>Let's talk about<br/><em>what's next.</em></>} description="Tell us a little about your goals and the services you need. We'll get back to you through the details you share in the form."/>
+    <section className="contact-layout contact-form-only content-width">
       <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
         <label>Your name<input name="name" required placeholder="How should we address you?"/></label>
         <label>Email address<input name="email" type="email" required placeholder="you@company.com"/></label>
@@ -207,6 +222,6 @@ function Contact(){
 function NotFound(){return <main><PageHero eyebrow="PAGE NOT FOUND" title={<>This page has<br/><em>moved on.</em></>} description="That link did not lead to a page. Head back home and find what you need."/><div className="content-width not-found-link"><Link className="button button-dark" to="/">Back to home <ArrowUpRight size={17}/></Link></div></main>}
 
 export default function App(){
-  return <><ScrollTop/><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/services" element={<Services/>}/><Route path="/services/:slug" element={<ServicePage/>}/><Route path="/work" element={<Work/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><ContactCTA/><Footer/></>;
+  return <><ScrollTop/><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/services" element={<Services/>}/><Route path="/services/:slug" element={<ServicePage/>}/><Route path="/industries" element={<Industries/>}/><Route path="/work" element={<Work/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><ContactCTA/><Footer/></>;
 }
 
