@@ -1,5 +1,23 @@
 ﻿import React, { useEffect, useState } from 'react';
 import companyLogo from '../main logo.png';
+import heroNetworkLoop from '../media/hero-general/videos/hero-network-loop.mp4';
+import heroNetworkPoster from '../media/hero-general/videos/hero-network-loop-poster.jpg';
+import digitalPreview from '../media/web-development/images/web-development-light-small.webp';
+import digitalImage from '../media/web-development/images/web-development-light.jpg';
+import businessPreview from '../media/pos-erp/images/pos-erp-light-small.webp';
+import businessImage from '../media/pos-erp/images/pos-erp-light.jpg';
+import networkPreview from '../media/network-infrastructure/images/network-infrastructure-light-small.webp';
+import networkImage from '../media/network-infrastructure/images/network-infrastructure-light.jpg';
+import networkVideo from '../media/network-infrastructure/videos/server-rack-loop.mp4';
+import networkVideoPoster from '../media/network-infrastructure/videos/server-rack-loop-poster.jpg';
+import workplacePreview from '../media/end-user-computing/images/end-user-computing-light-small.webp';
+import workplaceImage from '../media/end-user-computing/images/end-user-computing-light.jpg';
+import securityPreview from '../media/cctv-security/images/cctv-security-light-small.webp';
+import securityImage from '../media/cctv-security/images/cctv-security-light.jpg';
+import securityVideo from '../media/cctv-security/videos/security-radar-loop.mp4';
+import securityVideoPoster from '../media/cctv-security/videos/security-radar-loop-poster.jpg';
+import amcPreview from '../media/managed-it-services/images/managed-it-services-light-small.webp';
+import amcImage from '../media/managed-it-services/images/managed-it-services-light.jpg';
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Menu, X, Sparkles, Layers3, Code2, ShoppingBag, MonitorSmartphone, Check } from 'lucide-react';
 
@@ -19,6 +37,15 @@ const services = [
   { slug:'security', icon:Check, number:'05', title:'Security', short:'Practical protection for your people, systems and information.', intro:'Build confidence with security practices that reduce risk and help your team respond to threats.', items:[['Security assessment','Understand key risks across devices, accounts and systems.'],['Identity protection','Improve sign-in safety and manage access.'],['Endpoint security','Protect computers and mobile devices used by your team.'],['Awareness and response','Help people spot threats and know what to do next.']] },
   { slug:'amc', icon:ArrowRight, number:'06', title:'AMC', short:'Ongoing maintenance and support to keep your technology dependable.', intro:'Our Annual Maintenance Contract gives your organisation a clear way to plan routine care and get help when technology needs attention.', items:[['Routine maintenance','Keep systems updated and check essential equipment.'],['Helpdesk support','Get assistance with day-to-day technical issues.'],['Preventive checks','Spot common problems before they become bigger disruptions.'],['Service reviews','Review support needs and plan the next steps together.']] }
 ];
+
+const serviceMedia = {
+  digital:{preview:digitalPreview,image:digitalImage},
+  business:{preview:businessPreview,image:businessImage},
+  networks:{preview:networkPreview,image:networkImage,video:networkVideo,poster:networkVideoPoster},
+  workplace:{preview:workplacePreview,image:workplaceImage},
+  security:{preview:securityPreview,image:securityImage,video:securityVideo,poster:securityVideoPoster},
+  amc:{preview:amcPreview,image:amcImage}
+};
 
 const industries = [
   { title:'Retail & e-commerce', icon:ShoppingBag, summary:'Bring customer-facing digital experiences, secure business systems, and reliable support together.', services:['digital','security','networks'] },
@@ -95,6 +122,7 @@ function ContactCTA(){
 function ServiceCard({service}){
   const Icon=service.icon;
   return <Link to={'/services/'+service.slug} className="capability-card">
+    <div className="capability-media"><img src={serviceMedia[service.slug].preview} alt="" loading="lazy"/></div>
     <div className="capability-card-top"><span className="capability-number">{service.number}</span><span className="capability-icon"><Icon size={22}/></span></div>
     <h3>{service.title}</h3><p>{service.short}</p>
   </Link>;
@@ -110,11 +138,10 @@ function Home(){
         <p>We bring digital, business and technology services together to help your team work smarter and grow with confidence.</p>
         <div className="hero-note"><span className="hero-note-dot"></span>One team. Connected services. Clear next steps.</div>
       </div>
-      <div className="hero-visual" aria-label="Abstract illustration of connected technology services">
-        <div className="visual-sun"></div><div className="visual-orbit orbit-a"></div><div className="visual-orbit orbit-b"></div>
-        <div className="visual-card visual-card-main"><span className="visual-card-kicker">CILO GLOBAL / 01</span><div className="visual-brand">Ideas into<br/><em>impact.</em></div><div className="visual-card-line"></div><div className="visual-card-foot"><span>CONNECTED TECHNOLOGY</span><ArrowUpRight size={16}/></div></div>
-        <div className="float-chip chip-digital"><MonitorSmartphone size={16}/> DIGITAL</div><div className="float-chip chip-secure"><Check size={15}/> SECURE BY DESIGN</div><div className="float-chip chip-network"><span className="chip-pulse"></span> NETWORKS ONLINE</div>
-        <div className="visual-side-note">PEOPLE · PROCESS · TECHNOLOGY</div>
+      <div className="hero-visual" aria-label="Cilo Global network technology animation">
+        <video className="hero-video" autoPlay muted loop playsInline poster={heroNetworkPoster} aria-hidden="true"><source src={heroNetworkLoop} type="video/mp4"/></video>
+        <div className="hero-video-label"><span className="hero-video-dot"></span>CONNECTED SYSTEMS / CILO GLOBAL</div>
+        <div className="hero-video-caption">Technology, brought together.</div>
       </div>
       <div className="hero-bottom"><span>BUILT AROUND YOUR BUSINESS</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
@@ -129,9 +156,9 @@ function Home(){
     <section className="expertise-section content-width">
       <div className="expertise-heading"><div><span className="section-kicker">HOW WE HELP</span><h2>Good technology.<br/><em>Better workdays.</em></h2></div><p>We focus on the foundations that help teams do their best work: tools that fit, systems that connect, and support that shows up.</p></div>
       <div className="expertise-grid">
-        <article className="expertise-card expertise-lime"><span className="expertise-index">01 / MAKE WORK EASIER</span><div className="expertise-art art-workplace"><div className="art-window"><span></span><span></span><span></span><div className="art-window-body"><i></i><i></i><i></i></div></div><div className="art-star">✳</div></div><h3>A workplace built<br/>around your people.</h3><Link to="/services/workplace" aria-label="Explore workplace services"><ArrowUpRight/></Link></article>
-        <article className="expertise-card expertise-violet"><span className="expertise-index">02 / STAY CONNECTED</span><div className="expertise-art art-networks"><div className="network-node node-one"></div><div className="network-node node-two"></div><div className="network-node node-three"></div><div className="network-node node-four"></div><div className="network-lines"></div></div><h3>Reliable connections.<br/>Fewer interruptions.</h3><Link to="/services/networks" aria-label="Explore network services"><ArrowUpRight/></Link></article>
-        <article className="expertise-card expertise-blue"><span className="expertise-index">03 / PROTECT WHAT MATTERS</span><div className="expertise-art art-security"><div className="shield-shape"><Check size={34}/></div><div className="shield-ring"></div></div><h3>Security that helps<br/>you move confidently.</h3><Link to="/services/security" aria-label="Explore security services"><ArrowUpRight/></Link></article>
+        <article className="expertise-card expertise-lime"><span className="expertise-index">01 / MAKE WORK EASIER</span><div className="expertise-art"><img src={workplacePreview} alt="" loading="lazy"/></div><h3>A workplace built<br/>around your people.</h3><Link to="/services/workplace" aria-label="Explore workplace services"><ArrowUpRight/></Link></article>
+        <article className="expertise-card expertise-violet"><span className="expertise-index">02 / STAY CONNECTED</span><div className="expertise-art"><img src={networkPreview} alt="" loading="lazy"/></div><h3>Reliable connections.<br/>Fewer interruptions.</h3><Link to="/services/networks" aria-label="Explore network services"><ArrowUpRight/></Link></article>
+        <article className="expertise-card expertise-blue"><span className="expertise-index">03 / PROTECT WHAT MATTERS</span><div className="expertise-art"><img src={securityPreview} alt="" loading="lazy"/></div><h3>Security that helps<br/>you move confidently.</h3><Link to="/services/security" aria-label="Explore security services"><ArrowUpRight/></Link></article>
       </div>
     </section>
 
@@ -157,7 +184,9 @@ function Industries(){
 
 function ServicePage({service}){
   const Icon=service.icon;
+  const media=serviceMedia[service.slug];
   return <main><PageHero eyebrow={'SERVICE / '+service.number} title={<>{service.title}<br/><em>that works for you.</em></>} description={service.intro}/>
+    <section className="service-page-media content-width">{media.video?<video autoPlay muted loop playsInline poster={media.poster} aria-hidden="true"><source src={media.video} type="video/mp4"/></video>:<img src={media.image} alt={service.title+' technology services'} loading="eager"/>}</section>
     <section className="service-detail-section content-width"><div className="service-detail-heading"><span className="capability-icon capability-icon-large"><Icon size={27}/></span><div><span className="section-kicker">HOW WE CAN HELP</span><h2>Support that fits<br/><em>the way you work.</em></h2></div></div>
       <div className="service-detail-list">{service.items.map((item,index)=><article className="service-detail-row" key={item[0]}><span className="service-number">{String(index+1).padStart(2,'0')}</span><div><h3>{item[0]}</h3><p>{item[1]}</p></div><Check size={19}/></article>)}</div>
     </section>
