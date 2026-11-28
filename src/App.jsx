@@ -108,7 +108,6 @@ function Home(){
         <div className="eyebrow"><span className="eyebrow-dot"></span>YOUR TECHNOLOGY PARTNER</div>
         <h1>Helping business<br/>move <em>forward.</em></h1>
         <p>We bring digital, business and technology services together to help your team work smarter and grow with confidence.</p>
-        <div className="hero-actions"><Link className="button button-dark" to="/services">Explore our services <ArrowUpRight size={17}/></Link><Link className="text-link" to="/contact#contact-form">Contact <ArrowRight size={16}/></Link></div>
         <div className="hero-note"><span className="hero-note-dot"></span>One team. Connected services. Clear next steps.</div>
       </div>
       <div className="hero-visual" aria-label="Abstract illustration of connected technology services">
@@ -118,11 +117,6 @@ function Home(){
         <div className="visual-side-note">PEOPLE · PROCESS · TECHNOLOGY</div>
       </div>
       <div className="hero-bottom"><span>BUILT AROUND YOUR BUSINESS</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-
-    <section className="intro-section content-width">
-      <div className="section-kicker">A CONNECTED APPROACH</div>
-      <div className="intro-grid"><h2>Technology that<br/>works <em>for you.</em></h2><div className="intro-text"><p className="intro-lead">The right technology should make work feel easier, help people stay connected and give your business room to grow.</p><p>We bring your essential services together with practical advice and ongoing support, shaped around the way your organisation works.</p><Link className="inline-link" to="/about">More about Cilo <ArrowUpRight size={16}/></Link></div></div>
     </section>
 
     <section className="capabilities-section">
@@ -161,8 +155,8 @@ function Industries(){
   </main>;
 }
 
-function ServicePage(){
-  const loc=useLocation();const service=services.find(item=>item.slug===loc.pathname.split('/').pop())||services[0];const Icon=service.icon;
+function ServicePage({service}){
+  const Icon=service.icon;
   return <main><PageHero eyebrow={'SERVICE / '+service.number} title={<>{service.title}<br/><em>that works for you.</em></>} description={service.intro}><Link className="button button-dark" to="/contact#contact-form">Talk to our team <ArrowUpRight size={17}/></Link></PageHero>
     <section className="service-detail-section content-width"><div className="service-detail-heading"><span className="capability-icon capability-icon-large"><Icon size={27}/></span><div><span className="section-kicker">HOW WE CAN HELP</span><h2>Support that fits<br/><em>the way you work.</em></h2></div></div>
       <div className="service-detail-list">{service.items.map((item,index)=><article className="service-detail-row" key={item[0]}><span className="service-number">{String(index+1).padStart(2,'0')}</span><div><h3>{item[0]}</h3><p>{item[1]}</p></div><Check size={19}/></article>)}</div>
@@ -222,6 +216,6 @@ function Contact(){
 function NotFound(){return <main><PageHero eyebrow="PAGE NOT FOUND" title={<>This page has<br/><em>moved on.</em></>} description="That link did not lead to a page. Head back home and find what you need."/><div className="content-width not-found-link"><Link className="button button-dark" to="/">Back to home <ArrowUpRight size={17}/></Link></div></main>}
 
 export default function App(){
-  return <><ScrollTop/><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/services" element={<Services/>}/><Route path="/services/:slug" element={<ServicePage/>}/><Route path="/industries" element={<Industries/>}/><Route path="/work" element={<Work/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><ContactCTA/><Footer/></>;
+  return <><ScrollTop/><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/services" element={<Services/>}/>{services.map(service=><Route key={service.slug} path={'/services/'+service.slug} element={<ServicePage service={service}/>}/>)}<Route path="/industries" element={<Industries/>}/><Route path="/work" element={<Work/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><ContactCTA/><Footer/></>;
 }
 
