@@ -1,6 +1,6 @@
 # Cilo Global — user-friendly website starter
 
-A React + Vite multi-page agency website starter with a clear navigation structure, accessible interactions, responsive layouts and a restrained dark-luxury visual system.
+A responsive React + Vite business technology website with service pages, a shared contact journey, and a bold capabilities-led visual system.
 
 ## Run locally
 
