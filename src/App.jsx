@@ -96,7 +96,7 @@ function ServiceCard({service}){
   const Icon=service.icon;
   return <Link to={'/services/'+service.slug} className="capability-card">
     <div className="capability-card-top"><span className="capability-number">{service.number}</span><span className="capability-icon"><Icon size={22}/></span></div>
-    <h3>{service.title}</h3><p>{service.short}</p><span className="card-link">Explore service <ArrowUpRight size={16}/></span>
+    <h3>{service.title}</h3><p>{service.short}</p>
   </Link>;
 }
 
@@ -121,7 +121,7 @@ function Home(){
 
     <section className="capabilities-section">
       <div className="content-width">
-        <div className="section-heading"><div><span className="section-kicker">WHAT WE DO</span><h2>Everything connected.<br/><em>One clear direction.</em></h2></div><Link className="inline-link" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
+        <div className="section-heading"><div><span className="section-kicker">WHAT WE DO</span><h2>Everything connected.<br/><em>One clear direction.</em></h2></div></div>
         <div className="capability-grid">{services.map(service=><ServiceCard key={service.slug} service={service}/>)}</div>
       </div>
     </section>
@@ -136,7 +136,7 @@ function Home(){
     </section>
 
     <section className="approach-section">
-      <div className="approach-inner content-width"><div><span className="section-kicker">A PARTNER IN YOUR CORNER</span><h2>Clear advice.<br/><em>Steady support.</em></h2></div><div className="approach-copy"><p>Technology changes quickly. You deserve a partner who can explain the options, help you make a plan and stay alongside your team as things evolve.</p><div className="approach-points"><span><Check size={17}/>Recommendations that fit your needs</span><span><Check size={17}/>Support from people who listen</span><span><Check size={17}/>A joined-up view of your technology</span></div><Link className="button button-light" to="/about">How we work <ArrowUpRight size={17}/></Link></div></div>
+      <div className="approach-inner content-width"><div><span className="section-kicker">A PARTNER IN YOUR CORNER</span><h2>Clear advice.<br/><em>Steady support.</em></h2></div><div className="approach-copy"><p>Technology changes quickly. You deserve a partner who can explain the options, help you make a plan and stay alongside your team as things evolve.</p><div className="approach-points"><span><Check size={17}/>Recommendations that fit your needs</span><span><Check size={17}/>Support from people who listen</span><span><Check size={17}/>A joined-up view of your technology</span></div></div></div>
     </section>
   </main>;
 }
@@ -151,16 +151,15 @@ function Services(){
 
 function Industries(){
   return <main><PageHero eyebrow="INDUSTRIES" title={<>Technology shaped<br/><em>around your industry.</em></>} description="Every organisation works differently. We connect the digital tools, business systems, and support that fit the way your industry operates."/>
-    <section className="industry-content content-width"><div className="industry-grid">{industries.map((industry,index)=>{const Icon=industry.icon;return <article className="industry-card" key={industry.title}><div className="industry-card-top"><span className="industry-number">0{index+1}</span><span className="capability-icon"><Icon size={22}/></span></div><h2>{industry.title}</h2><p>{industry.summary}</p><div className="industry-service-links">{industry.services.map(slug=>{const service=services.find(item=>item.slug===slug);return service?<Link key={slug} to={'/services/'+slug}>{service.title}<ArrowUpRight size={13}/></Link>:null})}</div></article>})}</div></section>
+    <section className="industry-content content-width"><div className="industry-grid">{industries.map((industry,index)=>{const Icon=industry.icon;return <article className="industry-card" key={industry.title}><div className="industry-card-top"><span className="industry-number">0{index+1}</span><span className="capability-icon"><Icon size={22}/></span></div><h2>{industry.title}</h2><p>{industry.summary}</p></article>})}</div></section>
   </main>;
 }
 
 function ServicePage({service}){
   const Icon=service.icon;
-  return <main><PageHero eyebrow={'SERVICE / '+service.number} title={<>{service.title}<br/><em>that works for you.</em></>} description={service.intro}><Link className="button button-dark" to="/contact#contact-form">Talk to our team <ArrowUpRight size={17}/></Link></PageHero>
+  return <main><PageHero eyebrow={'SERVICE / '+service.number} title={<>{service.title}<br/><em>that works for you.</em></>} description={service.intro}/>
     <section className="service-detail-section content-width"><div className="service-detail-heading"><span className="capability-icon capability-icon-large"><Icon size={27}/></span><div><span className="section-kicker">HOW WE CAN HELP</span><h2>Support that fits<br/><em>the way you work.</em></h2></div></div>
       <div className="service-detail-list">{service.items.map((item,index)=><article className="service-detail-row" key={item[0]}><span className="service-number">{String(index+1).padStart(2,'0')}</span><div><h3>{item[0]}</h3><p>{item[1]}</p></div><Check size={19}/></article>)}</div>
-      <div className="related-services"><span className="section-kicker">CONNECTED SERVICES</span><div>{services.filter(item=>item.slug!==service.slug).slice(0,3).map(item=><Link key={item.slug} to={'/services/'+item.slug}>{item.title}<ArrowUpRight size={15}/></Link>)}</div></div>
     </section>
   </main>;
 }
